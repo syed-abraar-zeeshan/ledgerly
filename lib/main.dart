@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
-import 'app/app.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:ledgerly/app/app.dart';
+import 'package:ledgerly/app/cubit/theme/theme_cubit.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
 
-  runApp(const LedgerlyApp());
+  runApp(
+    BlocProvider(create: (context) => ThemeCubit(), child: const LedgerlyApp()),
+  );
 }
