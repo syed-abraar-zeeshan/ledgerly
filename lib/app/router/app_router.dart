@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:ledgerly/core/widgets/dropdown/app_dropdown_preview.dart';
+import 'package:ledgerly/core/widgets/inputs/app_text_field_preview.dart';
 
 class AppRouter {
   AppRouter._();
@@ -10,9 +11,7 @@ class AppRouter {
       GoRoute(
         path: '/',
         builder: (context, state) {
-          return const Scaffold(
-            body: Center(child: Text('Welcome to Ledgerly')),
-          );
+          return const AppDropdownPreview();
         },
       ),
     ],

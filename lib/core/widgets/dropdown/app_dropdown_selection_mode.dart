@@ -1,0 +1,1 @@
+enum AppDropdownSelectionMode { single, multiple }

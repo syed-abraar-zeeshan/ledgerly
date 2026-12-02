@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
 
+import 'package:ledgerly/app/theme/app_radius.dart';
+import 'package:ledgerly/app/theme/app_spacing.dart';
+import 'package:ledgerly/app/theme/app_sizes.dart';
+
 class PrimaryButton extends StatelessWidget {
   const PrimaryButton({
     super.key,
@@ -19,10 +23,11 @@ class PrimaryButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
 
     return SizedBox(
       width: isExpanded ? double.infinity : null,
-      height: 48,
+      height: AppSizes.buttonHeight,
       child: FilledButton(
         onPressed: isLoading ? null : onPressed,
         style: FilledButton.styleFrom(
@@ -30,15 +35,15 @@ class PrimaryButton extends StatelessWidget {
           foregroundColor: colorScheme.onSecondary,
           disabledBackgroundColor: colorScheme.secondary.withValues(alpha: 0.5),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(AppRadius.md),
           ),
         ),
         child: isLoading
             ? SizedBox(
-                height: 20,
-                width: 20,
+                height: AppSizes.loaderSize,
+                width: AppSizes.loaderSize,
                 child: CircularProgressIndicator(
-                  strokeWidth: 2,
+                  strokeWidth: AppSizes.loaderStrokeWidth,
                   color: colorScheme.onSecondary,
                 ),
               )
@@ -47,12 +52,14 @@ class PrimaryButton extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   if (icon != null) ...[
-                    Icon(icon, size: 18),
-                    const SizedBox(width: 8),
+                    Icon(icon, size: AppSizes.iconMedium),
+                    const SizedBox(width: AppSpacing.xs),
                   ],
                   Text(
                     label,
-                    style: const TextStyle(fontWeight: FontWeight.w600),
+                    style: textTheme.labelLarge?.copyWith(
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                 ],
               ),
